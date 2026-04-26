@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualiseringar - Mental Hälsa Bland Studenter</title>
+    <!-- Google Charts -->
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigeringsmeny -->
+    <nav class="navigering">
+        <div class="container">
+            <h1 class="logo">📊 StudentHälsa</h1>
+            <ul class="meny">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="analys.html">Dataanalys</a></li>
+                <li><a href="visualisering.html" class="aktiv">Visualiseringar</a></li>
+                <li><a href="slutsatser.html">Slutsatser</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="huvudinnehall">
+        <div class="container">
+            <h1>📈 Visualiseringar</h1>
+            <p class="intro">
+                Interaktiva diagram som visar mönster och samband i datan.
+                Håll muspekaren över diagrammen för mer information.
+            </p>
+
+            <!-- Depression per kön -->
+            <section class="sektion">
+                <h2>👥 Depression per Kön</h2>
+                <p class="beskrivning">
+                    Stapeldiagram som visar andelen studenter med depression uppdelat på kön.
+                </p>
+                <div id="genderChart" class="diagram"></div>
+            </section>
+
+            <!-- Depression per kostvanor -->
+            <section class="sektion">
+                <h2>🥗 Depression per Kostvanor</h2>
+                <p class="beskrivning">
+                    Visar hur kostvanor (hälsosam, måttlig, ohälsosam) påverkar förekomsten av depression.
+                </p>
+                <div id="dietChart" class="diagram"></div>
+            </section>
+
+            <!-- Depression per sömnlängd -->
+            <section class="sektion">
+                <h2>😴 Depression per Sömnlängd</h2>
+                <p class="beskrivning">
+                    Sambandet mellan sömnlängd och depression. Mindre sömn kan kopplas till högre depression.
+                </p>
+                <div id="sleepChart" class="diagram"></div>
+            </section>
+
+            <!-- Fördelning av ålder -->
+            <section class="sektion">
+                <h2>📊 Åldersfördelning</h2>
+                <p class="beskrivning">
+                    Histogram som visar fördelningen av åldrar bland studenterna i datasetet.
+                </p>
+                <div id="ageChart" class="diagram"></div>
+            </section>
+
+            <!-- Korrelationsheatmap -->
+            <section class="sektion">
+                <h2>🔥 Korrelationsheatmap</h2>
+                <p class="beskrivning">
+                    Visar styrkan på korrelationer mellan olika variabler.
+                    Mörkare färger indikerar starkare samband.
+                </p>
+                <div id="correlationChart" class="diagram"></div>
+            </section>
+
+            <!-- Akademiskt tryck vs Depression -->
+            <section class="sektion">
+                <h2>📚 Akademiskt Tryck vs Depression</h2>
+                <p class="beskrivning">
+                    Visar hur akademiskt tryck (skala 1-5) påverkar depression.
+                </p>
+                <div id="pressureChart" class="diagram"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="sidfot">
+        <div class="container">
+            <p></p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Ladda Google Charts och sedan våra diagram
+        google.charts.load('current', { packages: ['corechart', 'bar'] });
+        google.charts.setOnLoadCallback(() => {
+            ritaAllaDiagram();
+        });
+    </script>
+</body>
+
+</html>

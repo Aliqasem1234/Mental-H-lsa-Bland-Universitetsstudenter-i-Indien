@@ -1,0 +1,415 @@
+/**
+ * Huvudstilmall för webbapplikationen
+ * Modern, responsiv design med fokus på läsbarhet
+ */
+
+/* === GRUNDLÄGGANDE INSTÄLLNINGAR === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Färgpalett */
+    --primar-farg: #2563eb;
+    --primar-mork: #1d4ed8;
+    --sekundar-farg: #64748b;
+    --bakgrund: #f8fafc;
+    --vit: #ffffff;
+    --text-mork: #1e293b;
+    --text-ljus: #64748b;
+    --accent: #10b981;
+    --varning: #f59e0b;
+    --farlig: #ef4444;
+
+    /* Avstånd */
+    --avstand-sm: 0.5rem;
+    --avstand-md: 1rem;
+    --avstand-lg: 2rem;
+    --avstand-xl: 3rem;
+
+    /* Rundade hörn */
+    --rundning: 8px;
+    --rundning-lg: 12px;
+
+    /* Skuggor */
+    --skugga: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --skugga-lg: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bakgrund);
+    color: var(--text-mork);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--avstand-md);
+}
+
+/* === NAVIGERING === */
+.navigering {
+    background-color: var(--vit);
+    box-shadow: var(--skugga);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navigering .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--avstand-md);
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--primar-farg);
+}
+
+.meny {
+    display: flex;
+    list-style: none;
+    gap: var(--avstand-lg);
+}
+
+.meny a {
+    text-decoration: none;
+    color: var(--text-ljus);
+    font-weight: 500;
+    padding: var(--avstand-sm) var(--avstand-md);
+    border-radius: var(--rundning);
+    transition: all 0.3s;
+}
+
+.meny a:hover,
+.meny a.aktiv {
+    color: var(--primar-farg);
+    background-color: #eff6ff;
+}
+
+/* === HUVUDINNEHÅLL === */
+.huvudinnehall {
+    padding: var(--avstand-xl) 0;
+}
+
+/* === HERO-SEKTION === */
+.hero {
+    text-align: center;
+    padding: var(--avstand-xl) 0;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: var(--rundning-lg);
+    margin-bottom: var(--avstand-xl);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--text-mork);
+    margin-bottom: var(--avstand-md);
+}
+
+.undertitel {
+    font-size: 1.2rem;
+    color: var(--text-ljus);
+    margin-bottom: var(--avstand-lg);
+}
+
+.metadata {
+    display: flex;
+    justify-content: center;
+    gap: var(--avstand-md);
+    flex-wrap: wrap;
+}
+
+.tagg {
+    background-color: var(--vit);
+    padding: var(--avstand-sm) var(--avstand-md);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    box-shadow: var(--skugga);
+}
+
+/* === KORT === */
+.kort-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--avstand-lg);
+    margin-bottom: var(--avstand-xl);
+}
+
+.kort {
+    background-color: var(--vit);
+    padding: var(--avstand-lg);
+    border-radius: var(--rundning-lg);
+    box-shadow: var(--skugga);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.kort:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--skugga-lg);
+}
+
+.kort h2 {
+    color: var(--primar-farg);
+    margin-bottom: var(--avstand-md);
+    font-size: 1.3rem;
+}
+
+/* === SEKTIONER === */
+.sektion {
+    background-color: var(--vit);
+    padding: var(--avstand-lg);
+    border-radius: var(--rundning-lg);
+    box-shadow: var(--skugga);
+    margin-bottom: var(--avstand-lg);
+}
+
+.sektion h2 {
+    color: var(--text-mork);
+    margin-bottom: var(--avstand-md);
+    padding-bottom: var(--avstand-sm);
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.sektion h3 {
+    color: var(--sekundar-farg);
+    margin: var(--avstand-lg) 0 var(--avstand-md);
+}
+
+.intro {
+    font-size: 1.1rem;
+    color: var(--text-ljus);
+    margin-bottom: var(--avstand-lg);
+}
+
+.beskrivning {
+    color: var(--text-ljus);
+    margin-bottom: var(--avstand-md);
+    font-style: italic;
+}
+
+/* === TABELLER === */
+.tabell-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--avstand-md);
+}
+
+th,
+td {
+    padding: var(--avstand-sm) var(--avstand-md);
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    color: var(--text-mork);
+}
+
+tr:hover {
+    background-color: #f8fafc;
+}
+
+/* === STATISTIK-KORT === */
+.statistik-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--avstand-md);
+}
+
+.statistik-kort {
+    background: linear-gradient(135deg, var(--primar-farg), var(--primar-mork));
+    color: var(--vit);
+    padding: var(--avstand-lg);
+    border-radius: var(--rundning-lg);
+    text-align: center;
+}
+
+.siffra {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: var(--avstand-sm);
+}
+
+.etikett {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* === INSikter === */
+.insikt-kort {
+    display: flex;
+    gap: var(--avstand-md);
+    padding: var(--avstand-md);
+    background-color: #f8fafc;
+    border-radius: var(--rundning);
+    margin-bottom: var(--avstand-md);
+    border-left: 4px solid var(--primar-farg);
+}
+
+.insikt-kort.viktig {
+    border-left-color: var(--farlig);
+    background-color: #fef2f2;
+}
+
+.insikt-ikon {
+    font-size: 2rem;
+}
+
+.insikt-innehall h3 {
+    color: var(--text-mork);
+    margin-bottom: var(--avstand-sm);
+}
+
+/* === REKOMMENDATIONER === */
+.rekommendationer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--avstand-lg);
+}
+
+.rekommendation {
+    background-color: #f0fdf4;
+    padding: var(--avstand-lg);
+    border-radius: var(--rundning-lg);
+}
+
+.rekommendation h3 {
+    color: var(--accent);
+    margin-bottom: var(--avstand-md);
+}
+
+.rekommendation ul {
+    list-style: none;
+}
+
+.rekommendation li {
+    padding: var(--avstand-sm) 0;
+    padding-left: var(--avstand-md);
+    position: relative;
+}
+
+.rekommendation li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* === DIAGRAM === */
+.diagram {
+    width: 100%;
+    height: 400px;
+    margin: var(--avstand-md) 0;
+}
+
+/* === SAMMANFATTNING === */
+.sammanfattning-box {
+    background-color: #eff6ff;
+    padding: var(--avstand-md);
+    border-radius: var(--rundning);
+    margin-bottom: var(--avstand-md);
+}
+
+.sammanfattning-box h3 {
+    color: var(--primar-farg);
+    margin-bottom: var(--avstand-sm);
+}
+
+/* === METOD === */
+.metod-box {
+    background-color: #f8fafc;
+    padding: var(--avstand-lg);
+    border-radius: var(--rundning-lg);
+}
+
+.metod-box h3 {
+    color: var(--text-mork);
+    margin-top: var(--avstand-lg);
+    margin-bottom: var(--avstand-sm);
+}
+
+.metod-box h3:first-child {
+    margin-top: 0;
+}
+
+/* === SIDFOT === */
+.sidfot {
+    background-color: var(--text-mork);
+    color: var(--vit);
+    text-align: center;
+    padding: var(--avstand-lg);
+    margin-top: var(--avstand-xl);
+}
+
+/* === RESPONSIV DESIGN === */
+@media (max-width: 768px) {
+    .navigering .container {
+        flex-direction: column;
+        gap: var(--avstand-md);
+    }
+
+    .meny {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .kort-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .statistik-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .diagram {
+        height: 300px;
+    }
+}
+
+/* === LADDNINGSINDIKATOR === */
+.laddar {
+    text-align: center;
+    padding: var(--avstand-xl);
+    color: var(--text-ljus);
+}
+
+.laddar::after {
+    content: "...";
+    animation: punkter 1.5s infinite;
+}
+
+@keyframes punkter {
+
+    0%,
+    20% {
+        content: ".";
+    }
+
+    40% {
+        content: "..";
+    }
+
+    60%,
+    100% {
+        content: "...";
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "name": "student-mental-health-analysis",
+    "version": "1.0.0",
+    "description": "Analys av mental hälsa bland universitetsstudenter i Indien",
+    "main": "backend/server.js",
+    "scripts": {
+        "start": "node backend/server.js",
+        "import": "node backend/importData.js",
+        "analyze": "node backend/analysis.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2",
+        "sqlite3": "^5.1.6",
+        "csv-parser": "^3.0.0"
+    }
+}

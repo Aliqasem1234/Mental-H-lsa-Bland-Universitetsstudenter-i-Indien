@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataanalys - Mental Hälsa Bland Studenter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigeringsmeny -->
+    <nav class="navigering">
+        <div class="container">
+            <h1 class="logo">📊 StudentHälsa</h1>
+            <ul class="meny">
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="analys.html" class="aktiv">Dataanalys</a></li>
+                <li><a href="visualisering.html">Visualiseringar</a></li>
+                <li><a href="slutsatser.html">Slutsatser</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="huvudinnehall">
+        <div class="container">
+            <h1>📊 Exploratorisk Dataanalys (EDA)</h1>
+            <p class="intro">
+                Här presenterar vi grundläggande statistik, korrelationsanalyser och hypotestestning
+                för att förstå vilka faktorer som påverkar depression bland studenter.
+            </p>
+
+            <!-- Grundstatistik -->
+            <section class="sektion">
+                <h2>📈 Grundstatistik för Numeriska Variabler</h2>
+                <p class="beskrivning">
+                    Tabellen visar medelvärde, median, standardavvikelse, minimum och maximum
+                    för de viktigaste numeriska variablerna i datasetet.
+                </p>
+                <div class="tabell-container">
+                    <table id="grundstatistikTabell">
+                        <thead>
+                            <tr>
+                                <th>Variabel</th>
+                                <th>Antal</th>
+                                <th>Medelvärde</th>
+                                <th>Median</th>
+                                <th>Std-avvikelse</th>
+                                <th>Min</th>
+                                <th>Max</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Fylls i dynamiskt -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Depression per kategori -->
+            <section class="sektion">
+                <h2>📊 Depression per Kategori</h2>
+
+                <h3>Kön</h3>
+                <div class="tabell-container">
+                    <table id="genderTabell">
+                        <thead>
+                            <tr>
+                                <th>Kön</th>
+                                <th>Totalt antal</th>
+                                <th>Med depression</th>
+                                <th>Andel (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <h3>Kostvanor</h3>
+                <div class="tabell-container">
+                    <table id="dietTabell">
+                        <thead>
+                            <tr>
+                                <th>Kostvanor</th>
+                                <th>Totalt antal</th>
+                                <th>Med depression</th>
+                                <th>Andel (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <h3>Sömnlängd</h3>
+                <div class="tabell-container">
+                    <table id="sleepTabell">
+                        <thead>
+                            <tr>
+                                <th>Sömnlängd (timmar)</th>
+                                <th>Totalt antal</th>
+                                <th>Med depression</th>
+                                <th>Andel (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Korrelationsanalys -->
+            <section class="sektion">
+                <h2>🔗 Korrelationsanalys (Pearson)</h2>
+                <p class="beskrivning">
+                    Korrelationskoefficienten (r) mäter styrkan och riktningen på linjära samband
+                    mellan variabler. Värden nära +1 eller -1 indikerar starka samband,
+                    medan värden nära 0 indikerar svaga samband.
+                </p>
+                <div class="tabell-container">
+                    <table id="korrelationTabell">
+                        <thead>
+                            <tr>
+                                <th>Variabel 1</th>
+                                <th>Variabel 2</th>
+                                <th>Korrelation (r)</th>
+                                <th>Tolkning</th>
+                                <th>t-statistik</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Hypotesprövning -->
+            <section class="sektion">
+                <h2>🧪 Hypotesprövning</h2>
+                <p class="beskrivning">
+                    Vi testar om det finns signifikanta skillnader i depression mellan olika grupper
+                    med hjälp av oberoende t-test (Welch's t-test).
+                </p>
+                <div id="hypotesResultat">
+                    <!-- Fylls i dynamiskt -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="sidfot">
+        <div class="container">
+            <p></p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            laddaGrundstatistik();
+            laddaDepressionPerKategori();
+            laddaKorrelationer();
+            laddaHypotesprövning();
+        });
+    </script>
+</body>
+
+</html>

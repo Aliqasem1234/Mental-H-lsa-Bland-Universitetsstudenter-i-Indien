@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Hälsa Bland Studenter - Dataanalysprojekt</title>
+    <!-- Google Charts för visualiseringar -->
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigeringsmeny -->
+    <nav class="navigering">
+        <div class="container">
+            <h1 class="logo">📊 StudentHälsa</h1>
+            <ul class="meny">
+                <li><a href="index.html" class="aktiv">Hem</a></li>
+                <li><a href="analys.html">Dataanalys</a></li>
+                <li><a href="visualisering.html">Visualiseringar</a></li>
+                <li><a href="slutsatser.html">Slutsatser</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Huvudinnehåll -->
+    <main class="huvudinnehall">
+        <div class="container">
+            <!-- Hero-sektion -->
+            <section class="hero">
+                <h1>Mental Hälsa Bland Universitetsstudenter i Indien</h1>
+                <p class="undertitel">
+                    En statistisk analys av faktorer som påverkar depression bland nästan 28 000 studenter
+                </p>
+                <div class="metadata">
+                    <span class="tagg">📁 27 901 observationer</span>
+                    <span class="tagg">📊 18 variabler</span>
+                    <span class="tagg">🎯 Prediktion av depression</span>
+                </div>
+            </section>
+
+            <!-- Projektöversikt -->
+            <section class="kort-grid">
+                <div class="kort">
+                    <h2>🎯 Syfte</h2>
+                    <p>
+                        Att identifiera de viktigaste faktorerna som påverkar mental hälsa bland
+                        universitetsstudenter i Indien genom statistisk analys av en stor enkätstudie.
+                    </p>
+                </div>
+                <div class="kort">
+                    <h2>📋 Datainsamling</h2>
+                    <p>
+                        Data samlades in från studenter över hela Indien och inkluderar variabler
+                        som sömnvanor, studietryck, ekonomisk stress och livsstilsfaktorer.
+                    </p>
+                </div>
+                <div class="kort">
+                    <h2>🔬 Metod</h2>
+                    <p>
+                        Vi använder exploratorisk dataanalys (EDA), korrelationsanalys,
+                        hypotestestning och visualisering för att hitta mönster i datan.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Variabler -->
+            <section class="sektion">
+                <h2>📊 Variabler i Datasetet</h2>
+                <div class="variabeltabell">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Variabel</th>
+                                <th>Beskrivning</th>
+                                <th>Typ</th>
+                                <th>Omvandling</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>depression</td>
+                                <td>Har studenten depression?</td>
+                                <td>Binär (0/1)</td>
+                                <td>Målvariabel</td>
+                            </tr>
+                            <tr>
+                                <td>gender</td>
+                                <td>Kön</td>
+                                <td>Kategorisk</td>
+                                <td>Original</td>
+                            </tr>
+                            <tr>
+                                <td>age</td>
+                                <td>Ålder</td>
+                                <td>Numerisk</td>
+                                <td>Original</td>
+                            </tr>
+                            <tr>
+                                <td>academicPressure</td>
+                                <td>Akademiskt tryck</td>
+                                <td>Skala 1-5</td>
+                                <td>Original</td>
+                            </tr>
+                            <tr>
+                                <td>workPressure</td>
+                                <td>Arbetstryck</td>
+                                <td>Skala 0-5</td>
+                                <td>Original</td>
+                            </tr>
+                            <tr>
+                                <td>cgpa</td>
+                                <td>Studiepoängsgenomsnitt</td>
+                                <td>Skala 0-10</td>
+                                <td>Original</td>
+                            </tr>
+                            <tr>
+                                <td>studySatisfaction</td>
+                                <td>Studietillfredsställelse</td>
+                                <td>Skala 1-5</td>
+                                <td>Original</td>
+                            </tr>
+                            <tr>
+                                <td>sleepDuration</td>
+                                <td>Sömnlängd (timmar)</td>
+                                <td>Numerisk</td>
+                                <td>Text → Timmar</td>
+                            </tr>
+                            <tr>
+                                <td>dietaryHabits</td>
+                                <td>Kostvanor</td>
+                                <td>Kategorisk</td>
+                                <td>Original</td>
+                            </tr>
+                            <tr>
+                                <td>suicidalThoughts</td>
+                                <td>Självmordstankar</td>
+                                <td>Binär (0/1)</td>
+                                <td>Ja/Nej → 1/0</td>
+                            </tr>
+                            <tr>
+                                <td>workStudyHours</td>
+                                <td>Arbets-/studietimmar/dag</td>
+                                <td>Numerisk</td>
+                                <td>Original</td>
+                            </tr>
+                            <tr>
+                                <td>financialStress</td>
+                                <td>Ekonomisk stress</td>
+                                <td>Skala 1-5</td>
+                                <td>Original</td>
+                            </tr>
+                            <tr>
+                                <td>familyHistory</td>
+                                <td>Familjehistorik psykisk ohälsa</td>
+                                <td>Binär (0/1)</td>
+                                <td>Ja/Nej → 1/0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Snabbstatistik -->
+            <section class="sektion">
+                <h2>📈 Snabbstatistik</h2>
+                <div class="statistik-grid" id="snabbstatistik">
+                    <!-- Fylls i med JavaScript -->
+                    <div class="statistik-kort">
+                        <span class="siffra" id="totaltAntal">-</span>
+                        <span class="etikett">Totalt antal studenter</span>
+                    </div>
+                    <div class="statistik-kort">
+                        <span class="siffra" id="depressionsfrekvens">-</span>
+                        <span class="etikett">Andel med depression</span>
+                    </div>
+                    <div class="statistik-kort">
+                        <span class="siffra" id="medelAlder">-</span>
+                        <span class="etikett">Medelålder</span>
+                    </div>
+                    <div class="statistik-kort">
+                        <span class="siffra" id="medelSov">-</span>
+                        <span class="etikett">Medelsömn (timmar)</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Sidfot -->
+    <footer class="sidfot">
+        <div class="container">
+            <p></p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Ladda snabbstatistik vid sidladdning
+        document.addEventListener('DOMContentLoaded', laddaSnabbstatistik);
+    </script>
+</body>
+
+</html>
